@@ -90,7 +90,8 @@ h1,h2,h3,.brand-name{font-family:'Sora',sans-serif}
 .why{padding:20px 22px 50px}
 .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .why-card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 6px 18px rgba(20,35,50,.06)}
-.why-ic{font-size:1.6rem}
+.why-ic{display:block;width:100%;aspect-ratio:16/10;border-radius:10px;overflow:hidden}
+.why-ic img{width:100%;height:100%;object-fit:cover;display:block}
 .why-card strong{display:block;margin:8px 0 4px}
 .why-card p{font-size:.85rem;color:var(--ink-2)}
 .fleet{padding:10px 22px 70px}
