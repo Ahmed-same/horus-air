@@ -150,3 +150,6 @@ h1,h2,h3,.brand-name{font-family:'Sora',sans-serif}
   .flight-card{grid-template-columns:1fr;gap:10px}
   .fprice{text-align:left}
 }
+
+.why-card .why-ic{display:block;height:130px;margin-bottom:6px}
+.why-card .why-ic img{width:100%;height:130px;object-fit:cover;border-radius:10px;display:block}
