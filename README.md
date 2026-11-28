@@ -31,3 +31,8 @@ Open `index.html` in a browser, or serve the folder with any static server.
 - Destination photos are free images from Wikimedia Commons, hotlinked from
   their thumbnails. Credits: see file names in `data.js`.
 - The booking flow is a front-end demo: no payment, no real tickets.
+- The four "Why fly Horus" photos are also from Wikimedia Commons:
+  - `perk-bag.jpg`: Luggage awaiting loading at airport IMG 3140.JPG (CC BY 3.0), Wikimedia Commons
+  - `perk-meal.jpg`: China Airlines Economy Class Meal B-18918.jpg (CC BY 2.0), Wikimedia Commons
+  - `perk-seat.jpg`: Lufthansa 787 economy.jpg (CC BY 2.0), Wikimedia Commons
+  - `perk-time.jpg`: Departures board at Miami Airport in Florida, US.jpg (CC BY-SA 2.0), Wikimedia Commons
