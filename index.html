@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horus Air — fly farther, arrive happier</title>
+  <meta name="description" content="Horus Air is a demo airline site: search flights, compare fares and book demo trips from Cairo to the world.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-waves" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M2.5 12.8 21 4.2c.8-.35 1.6.6 1.1 1.3l-6.3 13.1c-.35.72-1.36.83-1.85.18l-3.4-4.5-4.9-1.8c-.79-.29-.84-1.4-.1-1.7z"/></svg>
+        </span>
+        <span class="brand-name">Horus Air</span>
+      </a>
+      <nav class="nav">
+        <a href="#destinations">Destinations</a>
+        <a href="#why">Why Horus</a>
+        <a href="#fleet">Fleet</a>
+      </nav>
+      <button class="trips-btn" id="tripsBtn" type="button">
+        My trips <span class="trips-count" id="tripsCount" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">From Cairo to the world</p>
+          <h1>Fly farther,<br>arrive <em>happier</em>.</h1>
+          <p class="hero-sub">Daily direct flights to 7 destinations with honest fares, generous baggage and Egyptian hospitality.</p>
+        </div>
+        <form class="search-card" id="searchForm">
+          <h2>Book a flight</h2>
+          <div class="field-row">
+            <label>From
+              <select id="fromSel"></select>
+            </label>
+            <button type="button" class="swap" id="swapBtn" aria-label="Swap from and to">⇄</button>
+            <label>To
+              <select id="toSel"></select>
+            </label>
+          </div>
+          <div class="field-row">
+            <label>Departure
+              <input type="date" id="dateInput" required>
+            </label>
+            <label>Passengers
+              <select id="paxSel">
+                <option>1</option><option>2</option><option>3</option>
+                <option>4</option><option>5</option><option>6</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="search-btn">Search flights</button>
+          <p class="search-err" id="searchErr" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="container results" id="results" hidden>
+      <h2 id="resultsTitle"></h2>
+      <div class="flight-list" id="flightList"></div>
+    </section>
+
+    <section class="container destinations" id="destinations">
+      <div class="section-head">
+        <h2>Where to next?</h2>
+        <p>Direct from Cairo. Fares shown are one-way, all taxes included.</p>
+      </div>
+      <div class="dest-grid" id="destGrid"></div>
+    </section>
+
+    <section class="container why" id="why">
+      <div class="section-head"><h2>Why fly Horus</h2></div>
+      <div class="why-grid">
+        <div class="why-card"><span class="why-ic">🧳</span><strong>25 kg included</strong><p>Checked baggage is always free, on every fare.</p></div>
+        <div class="why-card"><span class="why-ic">🍽️</span><strong>Real meals</strong><p>Hot Egyptian dishes, even in economy.</p></div>
+        <div class="why-card"><span class="why-ic">🕐</span><strong>89% on time</strong><p>Our 2026 on-time performance across the network.</p></div>
+        <div class="why-card"><span class="why-ic">💺</span><strong>Extra legroom</strong><p>81 cm seat pitch as standard, not as an upgrade.</p></div>
+      </div>
+    </section>
+
+    <section class="container fleet" id="fleet">
+      <div class="section-head"><h2>Our fleet</h2><p>24 aircraft, average age 4.2 years.</p></div>
+      <div class="fleet-grid" id="fleetGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M2.5 12.8 21 4.2c.8-.35 1.6.6 1.1 1.3l-6.3 13.1c-.35.72-1.36.83-1.85.18l-3.4-4.5-4.9-1.8c-.79-.29-.84-1.4-.1-1.7z"/></svg></span> Horus Air</span>
+      <p>Demo airline. Horus Air is fictional; flights, fares and stats are sample data.</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="bookModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+      <button class="icon-x" data-close aria-label="Close">×</button>
+      <div id="bookStep">
+        <h2 id="bkTitle">Passenger details</h2>
+        <p class="flight-sum" id="flightSum"></p>
+        <form id="bookForm" class="book-form">
+          <input type="text" id="bkName" placeholder="Full name (as in passport)" required>
+          <input type="tel" id="bkPhone" placeholder="Phone number" required>
+          <input type="email" id="bkEmail" placeholder="Email for the e-ticket" required>
+          <div class="total-row"><span id="bkPaxLabel"></span><strong id="bkTotal"></strong></div>
+          <button type="submit" class="search-btn">Confirm booking</button>
+        </form>
+      </div>
+      <div id="doneStep" hidden>
+        <div class="done-check">✓</div>
+        <h2>Booking confirmed</h2>
+        <p class="done-sub" id="doneSub"></p>
+        <p class="done-ref">Booking reference <strong id="doneRef"></strong></p>
+        <button class="search-btn" data-close>Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="tripsModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="tpTitle">
+      <button class="icon-x" data-close aria-label="Close">×</button>
+      <h2 id="tpTitle">My trips</h2>
+      <div id="tripsList" class="trips-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
